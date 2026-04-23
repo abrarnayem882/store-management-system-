@@ -1,6 +1,4 @@
-/**
- * Point of Sale — vanilla JS cart with AJAX search and submit.
- */
+
 (function () {
     'use strict';
 
@@ -19,7 +17,7 @@
     var clearEl    = document.getElementById('pos-clear');
     var statusEl   = document.getElementById('pos-status');
 
-    var cart = [];    // { id, sku, name, price, stock, qty }
+    var cart = [];    
     var searchTimer = null;
 
     function money(n) {
@@ -38,7 +36,7 @@
                               : (kind === 'success' ? '#047857' : '');
     }
 
-    // ------ Product search ------
+  
     function loadResults(q) {
         var url = cfg.searchUrl + '?q=' + encodeURIComponent(q || '');
         fetch(url, { credentials: 'same-origin' })
@@ -72,7 +70,7 @@
         });
     }
 
-    // ------ Cart management ------
+ 
     function addToCart(p) {
         if ((p.stock_qty | 0) <= 0) {
             setStatus('"' + p.name + '" is out of stock.', 'error');
@@ -150,13 +148,12 @@
         subtotalEl.textContent = money(subtotal);
         totalEl.textContent    = money(total);
 
-        // Auto-populate "paid" for cash flows if it's still zero.
+   
         if ((parseFloat(paidEl.value) || 0) === 0) {
             paidEl.value = total.toFixed(2);
         }
     }
 
-    // ------ Events ------
     searchEl.addEventListener('input', function () {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(function () { loadResults(searchEl.value.trim()); }, 200);
@@ -209,7 +206,7 @@
         });
     });
 
-    // ------ Init ------
+   
     loadResults('');
     renderCart();
 })();

@@ -7,9 +7,7 @@ use PDO;
 use PDOException;
 use RuntimeException;
 
-/**
- * Thin PDO wrapper (singleton).
- */
+
 final class Database
 {
     private static ?PDO $pdo = null;
@@ -48,7 +46,7 @@ final class Database
         return self::$pdo;
     }
 
-    /** Quick helper for parameterised SELECT queries. */
+ 
     public static function select(string $sql, array $params = []): array
     {
         $stmt = self::connection()->prepare($sql);

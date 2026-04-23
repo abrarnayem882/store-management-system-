@@ -1,7 +1,4 @@
--- =====================================================================
--- Store Management System - Database Schema + Seed Data
--- MySQL 5.7+/8.0 / MariaDB 10.3+
--- =====================================================================
+
 
 CREATE DATABASE IF NOT EXISTS `store_management`
   DEFAULT CHARACTER SET utf8mb4
@@ -12,9 +9,7 @@ USE `store_management`;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
--- ---------------------------------------------------------------------
--- Drop tables if re-running
--- ---------------------------------------------------------------------
+
 DROP TABLE IF EXISTS `activity_logs`;
 DROP TABLE IF EXISTS `sale_items`;
 DROP TABLE IF EXISTS `sales`;
@@ -27,9 +22,6 @@ DROP TABLE IF EXISTS `suppliers`;
 DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `settings`;
 
--- ---------------------------------------------------------------------
--- Users
--- ---------------------------------------------------------------------
 CREATE TABLE `users` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(120) NOT NULL,
@@ -44,9 +36,6 @@ CREATE TABLE `users` (
   UNIQUE KEY `uq_users_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Categories
--- ---------------------------------------------------------------------
 CREATE TABLE `categories` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(120) NOT NULL,
@@ -58,9 +47,7 @@ CREATE TABLE `categories` (
   UNIQUE KEY `uq_categories_name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Suppliers
--- ---------------------------------------------------------------------
+
 CREATE TABLE `suppliers` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(160) NOT NULL,
@@ -75,9 +62,7 @@ CREATE TABLE `suppliers` (
   KEY `idx_suppliers_name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Customers
--- ---------------------------------------------------------------------
+
 CREATE TABLE `customers` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(160) NOT NULL,
@@ -91,9 +76,7 @@ CREATE TABLE `customers` (
   KEY `idx_customers_name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Products
--- ---------------------------------------------------------------------
+
 CREATE TABLE `products` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `sku` VARCHAR(64) NOT NULL,
@@ -123,9 +106,7 @@ CREATE TABLE `products` (
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Sales (invoices)
--- ---------------------------------------------------------------------
+
 CREATE TABLE `sales` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `invoice_no` VARCHAR(40) NOT NULL,
@@ -172,9 +153,7 @@ CREATE TABLE `sale_items` (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Purchases (stock-in)
--- ---------------------------------------------------------------------
+
 CREATE TABLE `purchases` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `reference_no` VARCHAR(40) NOT NULL,
@@ -217,9 +196,6 @@ CREATE TABLE `purchase_items` (
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Activity log
--- ---------------------------------------------------------------------
 CREATE TABLE `activity_logs` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` INT UNSIGNED DEFAULT NULL,
@@ -234,9 +210,7 @@ CREATE TABLE `activity_logs` (
   KEY `idx_logs_created` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- ---------------------------------------------------------------------
--- Settings (single row)
--- ---------------------------------------------------------------------
+
 CREATE TABLE `settings` (
   `id` TINYINT UNSIGNED NOT NULL,
   `store_name` VARCHAR(160) NOT NULL DEFAULT 'My Store',
@@ -251,12 +225,7 @@ CREATE TABLE `settings` (
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- =====================================================================
--- Seed data
--- =====================================================================
 
--- Default seeded accounts (password = "admin123" for all three).
--- Bcrypt hash verified with password_verify() in PHP 8.x.
 INSERT INTO `users` (`name`, `email`, `password_hash`, `role`) VALUES
   ('Administrator', 'admin@store.local',
    '$2y$10$axfeK53ePwZwQtRwrDe0PeNYrpFDob7tjANtgqvPeTm0vPRlrBzdy', 'admin'),
@@ -264,8 +233,6 @@ INSERT INTO `users` (`name`, `email`, `password_hash`, `role`) VALUES
    '$2y$10$axfeK53ePwZwQtRwrDe0PeNYrpFDob7tjANtgqvPeTm0vPRlrBzdy', 'manager'),
   ('Cashier One', 'cashier@store.local',
    '$2y$10$axfeK53ePwZwQtRwrDe0PeNYrpFDob7tjANtgqvPeTm0vPRlrBzdy', 'cashier');
--- NOTE: all three seeded accounts use password "admin123".
---       Change them immediately after first login.
 
 INSERT INTO `settings`
   (`id`, `store_name`, `currency`, `currency_symbol`, `tax_percent`, `address`, `phone`, `email`)

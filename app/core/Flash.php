@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * One-shot session messages (success / error / info / warning).
- */
+
 final class Flash
 {
     private const KEY = '_flash';

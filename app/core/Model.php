@@ -5,7 +5,7 @@ namespace App\Core;
 
 abstract class Model
 {
-    /** Table name, set by subclasses. */
+  
     protected static string $table = '';
 
     public static function all(string $orderBy = 'id DESC'): array

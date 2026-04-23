@@ -1,15 +1,9 @@
 <?php
-/**
- * Store Management System - Front Controller.
- *
- * All HTTP requests are routed through this file.
- */
+
 
 declare(strict_types=1);
 
-// ---------------------------------------------------------------------
-// Bootstrap
-// ---------------------------------------------------------------------
+
 define('APP_ROOT',    dirname(__DIR__));
 define('APP_DIR',     APP_ROOT . '/app');
 define('PUBLIC_DIR',  __DIR__);
@@ -21,21 +15,21 @@ require APP_DIR . '/core/helpers.php';
 
 \App\Core\Config::load(APP_DIR . '/config/config.php');
 
-// Error reporting depends on debug flag.
+
 $debug = (bool)\App\Core\Config::get('app.debug', false);
 ini_set('display_errors', $debug ? '1' : '0');
 ini_set('display_startup_errors', $debug ? '1' : '0');
 error_reporting(E_ALL);
 date_default_timezone_set((string)\App\Core\Config::get('app.timezone', 'UTC'));
 
-// Start session.
+
 \App\Core\Session::start();
 
-// Load store settings into a global for views (currency symbol, store name).
+
 try {
     $GLOBALS['APP_SETTINGS'] = \App\Models\Setting::get();
 } catch (\Throwable $e) {
-    // Database likely not yet imported. Show a friendly installer hint.
+
     http_response_code(500);
     echo '<!doctype html><meta charset="utf-8"><title>Setup required</title>';
     echo '<div style="font-family:system-ui;max-width:720px;margin:64px auto;padding:24px;background:#fff;border:1px solid #eee;border-radius:12px">';
@@ -48,9 +42,7 @@ try {
     exit;
 }
 
-// ---------------------------------------------------------------------
-// Routes
-// ---------------------------------------------------------------------
+
 use App\Controllers\AuthController;
 use App\Controllers\CategoryController;
 use App\Controllers\CustomerController;
@@ -135,9 +127,7 @@ $router->post('/users/{id}/delete',  [UserController::class, 'destroy']);
 $router->get ('/settings',        [SettingController::class, 'edit']);
 $router->post('/settings/update', [SettingController::class, 'update']);
 
-// ---------------------------------------------------------------------
-// Dispatch
-// ---------------------------------------------------------------------
+
 try {
     $router->dispatch(
         $_SERVER['REQUEST_METHOD'] ?? 'GET',

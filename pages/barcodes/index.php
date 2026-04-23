@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../includes/auth.php';
 
 $products = db()->query('SELECT id,sku,name,barcode,sell_price FROM products WHERE barcode IS NOT NULL AND barcode<>"" ORDER BY name')->fetchAll();
 
-// Handle print view
+
 $ids  = $_GET['ids'] ?? null;
 $qty  = max(1, min(20, (int)($_GET['qty'] ?? 1)));
 

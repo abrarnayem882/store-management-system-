@@ -1,7 +1,5 @@
 <?php
-/**
- * Shared helper functions.
- */
+
 
 declare(strict_types=1);
 
@@ -11,13 +9,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-/** Escape output for HTML. */
 function e(?string $v): string
 {
     return htmlspecialchars((string)($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Load all settings from DB into a static array. */
+
 function settings(): array
 {
     static $cache = null;
@@ -44,19 +41,19 @@ function save_setting(string $k, string $v): void
     $st->execute([':k' => $k, ':v' => $v]);
 }
 
-/** Currency symbol (from DB settings, fall back to config). */
+
 function currency(): string
 {
     return setting('currency', APP_CURRENCY) ?: APP_CURRENCY;
 }
 
-/** Format money. */
+
 function money($amount): string
 {
     return currency() . number_format((float)$amount, 2);
 }
 
-/** Simple CSRF token helpers. */
+
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf'])) {
@@ -81,7 +78,7 @@ function csrf_check(): void
     }
 }
 
-/** Flash messages (survive one redirect). */
+
 function flash(string $type, string $msg): void
 {
     $_SESSION['flash'][] = ['type' => $type, 'msg' => $msg];
@@ -102,14 +99,14 @@ function flash_render(): string
     return $html;
 }
 
-/** Redirect helper. */
+
 function redirect(string $path): void
 {
     header('Location: ' . $path);
     exit;
 }
 
-/** Base URL auto-detection (works in root docroot OR subfolder). */
+
 function base_url(string $path = ''): string
 {
     static $base = null;
@@ -131,7 +128,7 @@ function base_url(string $path = ''): string
     return $base . ($path !== '' ? '/' . ltrim($path, '/') : '');
 }
 
-/** Upload folder for product images (web-accessible). */
+
 function uploads_url(string $filename = ''): string
 {
     return base_url('uploads/' . ltrim($filename, '/'));
@@ -144,7 +141,7 @@ function uploads_dir(): string
     return $dir;
 }
 
-/** Current logged-in user (array) or null. */
+
 function current_user(): ?array
 {
     return $_SESSION['user'] ?? null;
@@ -167,13 +164,13 @@ function require_role(string $role): void
     }
 }
 
-/** Generate a unique invoice / reference number. */
+
 function generate_reference(string $prefix): string
 {
     return $prefix . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
 }
 
-/** Activity log. Silently ignored if the table doesn't exist. */
+
 function log_activity(string $action, ?string $entity = null, ?int $entityId = null, ?string $description = null): void
 {
     try {
@@ -190,9 +187,7 @@ function log_activity(string $action, ?string $entity = null, ?int $entityId = n
     } catch (Throwable $e) { /* ignore */ }
 }
 
-/**
- * Compute customer outstanding (total unpaid across all sales).
- */
+
 function customer_due(int $customerId): float
 {
     $st = db()->prepare(
@@ -204,9 +199,7 @@ function customer_due(int $customerId): float
     return (float)$st->fetchColumn();
 }
 
-/**
- * Compute supplier payable (total unpaid across all purchases).
- */
+
 function supplier_due(int $supplierId): float
 {
     $st = db()->prepare(

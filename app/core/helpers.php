@@ -6,14 +6,14 @@ use App\Core\Config;
 use App\Core\Csrf;
 use App\Core\Flash;
 
-/** Escape a value for HTML output. */
+
 function e(mixed $value): string
 {
     if ($value === null) return '';
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Build an absolute URL relative to the configured base path. */
+
 function url(string $path = ''): string
 {
     $base = rtrim((string)Config::get('app.base_path', ''), '/');
@@ -21,14 +21,14 @@ function url(string $path = ''): string
     return $base . $path;
 }
 
-/** Asset URL helper. */
+
 function asset(string $path): string
 {
     $base = rtrim((string)Config::get('app.base_path', ''), '/');
     return $base . '/assets/' . ltrim($path, '/');
 }
 
-/** CSRF hidden input. */
+
 function csrf_field(): string
 {
     return Csrf::field();
@@ -39,13 +39,13 @@ function csrf_token(): string
     return Csrf::token();
 }
 
-/** Current authenticated user (array) or null. */
+
 function current_user(): ?array
 {
     return Auth::user();
 }
 
-/** Pull flash messages (and clear). */
+
 function flash_messages(): array
 {
     return Flash::pull();
@@ -67,7 +67,7 @@ function clear_old(): void
     unset($_SESSION['_old']);
 }
 
-/** Format money using configured currency symbol. */
+
 function money(float|int|string|null $amount): string
 {
     $symbol = $GLOBALS['APP_SETTINGS']['currency_symbol'] ?? '$';

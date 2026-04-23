@@ -1,4 +1,4 @@
-// Auto-dismiss flash alerts after 4s
+
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.alert-dismissible').forEach(el => {
         setTimeout(() => {
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Confirm delete buttons
+
 document.addEventListener('submit', (e) => {
     const f = e.target;
     if (f.matches('form[data-confirm]')) {

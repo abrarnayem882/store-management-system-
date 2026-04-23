@@ -1,10 +1,5 @@
 <?php
-/**
- * Database connection (PDO)
- * -------------------------------------------------------------
- * Edit these values to match your local MySQL/MariaDB server.
- * Default values match a fresh XAMPP / WAMP / MAMP install.
- */
+
 
 declare(strict_types=1);
 

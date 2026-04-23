@@ -1,15 +1,10 @@
--- =====================================================================
--- Store Management System - Database Schema + Seed Data
--- Compatible with MySQL 5.7+/8.x and MariaDB 10.4+
--- =====================================================================
+
 
 DROP DATABASE IF EXISTS store_management;
 CREATE DATABASE store_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE store_management;
 
--- ---------------------------------------------------------------------
--- Users (admin / staff)
--- ---------------------------------------------------------------------
+
 CREATE TABLE users (
     id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name          VARCHAR(100) NOT NULL,
@@ -21,9 +16,7 @@ CREATE TABLE users (
     updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Categories
--- ---------------------------------------------------------------------
+
 CREATE TABLE categories (
     id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name        VARCHAR(100) NOT NULL UNIQUE,
@@ -31,9 +24,7 @@ CREATE TABLE categories (
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Suppliers
--- ---------------------------------------------------------------------
+
 CREATE TABLE suppliers (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name       VARCHAR(150) NOT NULL,
@@ -43,9 +34,7 @@ CREATE TABLE suppliers (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Customers
--- ---------------------------------------------------------------------
+
 CREATE TABLE customers (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name       VARCHAR(150) NOT NULL,
@@ -55,9 +44,7 @@ CREATE TABLE customers (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Products
--- ---------------------------------------------------------------------
+
 CREATE TABLE products (
     id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     sku           VARCHAR(60)  NOT NULL UNIQUE,
@@ -77,9 +64,7 @@ CREATE TABLE products (
         FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Sales (header)
--- ---------------------------------------------------------------------
+
 CREATE TABLE sales (
     id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     invoice_no   VARCHAR(40) NOT NULL UNIQUE,
@@ -99,9 +84,7 @@ CREATE TABLE sales (
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Sale items
--- ---------------------------------------------------------------------
+
 CREATE TABLE sale_items (
     id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     sale_id    INT UNSIGNED NOT NULL,
@@ -115,9 +98,7 @@ CREATE TABLE sale_items (
         FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Purchases (header)
--- ---------------------------------------------------------------------
+
 CREATE TABLE purchases (
     id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     reference_no VARCHAR(40) NOT NULL UNIQUE,
@@ -132,9 +113,7 @@ CREATE TABLE purchases (
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- Purchase items
--- ---------------------------------------------------------------------
+
 CREATE TABLE purchase_items (
     id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     purchase_id  INT UNSIGNED NOT NULL,
@@ -148,12 +127,7 @@ CREATE TABLE purchase_items (
         FOREIGN KEY (product_id)  REFERENCES products(id)  ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- =====================================================================
--- Seed data
--- =====================================================================
 
--- Default admin login -> username: admin   password: admin123
--- (password_hash generated with PHP password_hash(..., PASSWORD_DEFAULT))
 INSERT INTO users (name, username, email, password_hash, role) VALUES
 ('Administrator', 'admin', 'admin@example.com',
  '$2y$10$ecqrUnGGKQ3Pf3t61x1WoOHp0Rzbk77rxfaBzp8kTlfPez9.hGzaC', 'admin');

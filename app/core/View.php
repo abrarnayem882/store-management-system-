@@ -14,13 +14,13 @@ final class View
         self::$layout = $layout;
     }
 
-    /** Render a view file inside a layout. */
+
     public static function render(string $__view, array $__data = []): void
     {
         extract($__data, EXTR_SKIP);
         $__viewFile = self::resolve($__view);
 
-        // Capture the view output as the "content" section.
+  
         ob_start();
         require $__viewFile;
         $__content = ob_get_clean();
@@ -30,7 +30,7 @@ final class View
         require $layoutFile;
     }
 
-    /** Render a partial (no layout). */
+
     public static function partial(string $__view, array $__data = []): void
     {
         extract($__data, EXTR_SKIP);

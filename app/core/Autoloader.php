@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Minimal PSR-4 autoloader mapping the "App\" namespace to /app.
- */
 final class Autoloader
 {
     public static function register(string $appDir): void

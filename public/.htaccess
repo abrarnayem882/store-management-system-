@@ -1,0 +1,22 @@
+# Enable pretty URLs — all requests are routed through index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Allow real files and directories (images, css, js) to be served directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes through the front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Hide directory listings.
+Options -Indexes
+
+# Basic security headers (optional, work on most Apache configurations).
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
